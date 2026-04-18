@@ -1,0 +1,2408 @@
+{
+  "info": {
+    "_postman_id": "67bdcddf-e3a3-453a-8db1-0f8757b7c86f",
+    "name": "Grad Project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "28324169"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Admin",
+          "item": [
+            {
+              "name": "Token",
+              "item": [
+                {
+                  "name": "logout",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{domain}}/admin/logout",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "logout"
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "success",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json",
+                            "type": "default"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{domain}}/client/logout",
+                          "host": [
+                            "{{domain}}"
+                          ],
+                          "path": [
+                            "client",
+                            "logout"
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Host",
+                          "value": "127.0.0.1:8000"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Mon, 20 Jan 2025 16:33:37 GMT"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Mon, 20 Jan 2025 16:33:37 GMT"
+                        },
+                        {
+                          "key": "Connection",
+                          "value": "close"
+                        },
+                        {
+                          "key": "X-Powered-By",
+                          "value": "PHP/8.2.9"
+                        },
+                        {
+                          "key": "Cache-Control",
+                          "value": "no-cache, private"
+                        },
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "X-RateLimit-Limit",
+                          "value": "60"
+                        },
+                        {
+                          "key": "X-RateLimit-Remaining",
+                          "value": "59"
+                        },
+                        {
+                          "key": "Access-Control-Allow-Origin",
+                          "value": "*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"data\": true,\n    \"status\": 1,\n    \"message\": \"تم تسجيل الخروج بنجاح\"\n}"
+                    },
+                    {
+                      "name": "invalid token",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "application/json",
+                            "type": "default"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{domain}}/client/logout",
+                          "host": [
+                            "{{domain}}"
+                          ],
+                          "path": [
+                            "client",
+                            "logout"
+                          ]
+                        }
+                      },
+                      "status": "Forbidden",
+                      "code": 403,
+                      "_postman_previewlanguage": "json",
+                      "header": [
+                        {
+                          "key": "Host",
+                          "value": "127.0.0.1:8000"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Mon, 20 Jan 2025 16:36:00 GMT"
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Mon, 20 Jan 2025 16:36:00 GMT"
+                        },
+                        {
+                          "key": "Connection",
+                          "value": "close"
+                        },
+                        {
+                          "key": "X-Powered-By",
+                          "value": "PHP/8.2.9"
+                        },
+                        {
+                          "key": "Cache-Control",
+                          "value": "no-cache, private"
+                        },
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json"
+                        },
+                        {
+                          "key": "Access-Control-Allow-Origin",
+                          "value": "*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"data\": [],\n    \"status\": 0,\n    \"message\": \"token is not valid\"\n}"
+                    }
+                  ]
+                }
+              ],
+              "auth": {
+                "type": "bearer",
+                "bearer": [
+                  {
+                    "key": "token",
+                    "value": "{{admin_token}}",
+                    "type": "string"
+                  }
+                ]
+              },
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "packages": {},
+                    "exec": [
+                      ""
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "packages": {},
+                    "exec": [
+                      ""
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "login",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "// Parse the JSON response body\r",
+                      "var jsonData = pm.response.json();\r",
+                      "\r",
+                      "// Set the data.token in the environment variable if it exists\r",
+                      "if (jsonData.data.token) {\r",
+                      "    pm.globals.set(\"admin_token\", jsonData.data.token);\r",
+                      "}"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "default"
+                  },
+                  {
+                    "key": "Accept-Language",
+                    "value": "en",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "email",
+                      "value": "admin@sugarfactory.com",
+                      "type": "text"
+                    },
+                    {
+                      "key": "password",
+                      "value": "admin",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{domain}}/admin/login",
+                  "host": [
+                    "{{domain}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "login"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "invalid",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "email",
+                          "value": "admin@admin.com",
+                          "type": "text"
+                        },
+                        {
+                          "key": "password",
+                          "value": "admin1",
+                          "type": "text"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{domain}}/admin/login",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "login"
+                      ]
+                    }
+                  },
+                  "status": "Internal Server Error",
+                  "code": 500,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 21 Jan 2025 05:45:43 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 21 Jan 2025 05:45:43 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "57"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": [],\n    \"status\": 0,\n    \"message\": \"كلمة المرور والايميل غير متطابقين\"\n}"
+                },
+                {
+                  "name": "required",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "email",
+                          "value": "admin@admin.com",
+                          "type": "text",
+                          "disabled": true
+                        },
+                        {
+                          "key": "password",
+                          "value": "admin1",
+                          "type": "text",
+                          "disabled": true
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{domain}}/admin/login",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "login"
+                      ]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 21 Jan 2025 05:45:55 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 21 Jan 2025 05:45:55 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "56"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": {\n        \"error_messages\": [\n            \"حقل البريد الإلكتروني مطلوب.\",\n            \"حقل كلمة المرور مطلوب.\"\n        ]\n    },\n    \"status\": 0,\n    \"message\": \"الطلب غير مطابق للمعايير\"\n}"
+                },
+                {
+                  "name": "password max 255",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "email",
+                          "value": "admin@admin.com",
+                          "type": "text"
+                        },
+                        {
+                          "key": "password",
+                          "value": "admin1s;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk;kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkg",
+                          "type": "text"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{domain}}/admin/login",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "login"
+                      ]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 21 Jan 2025 05:46:35 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 21 Jan 2025 05:46:35 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "59"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": {\n        \"error_messages\": [\n            \"يجب ألا تتجاوز كلمة المرور 255 حرفاً.\"\n        ]\n    },\n    \"status\": 0,\n    \"message\": \"الطلب غير مطابق للمعايير\"\n}"
+                },
+                {
+                  "name": "valid email",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "email",
+                          "value": "admin",
+                          "type": "text"
+                        },
+                        {
+                          "key": "password",
+                          "value": "admin",
+                          "type": "text"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{domain}}/admin/login",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "login"
+                      ]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 21 Jan 2025 05:47:00 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 21 Jan 2025 05:47:00 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "60"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "58"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": {\n        \"error_messages\": [\n            \"يجب أن يكون البريد الإلكتروني عنوان بريد صالح.\"\n        ]\n    },\n    \"status\": 0,\n    \"message\": \"الطلب غير مطابق للمعايير\"\n}"
+                },
+                {
+                  "name": "success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "email",
+                          "value": "admin@sugarfactory.com",
+                          "type": "text"
+                        },
+                        {
+                          "key": "password",
+                          "value": "admin",
+                          "type": "text"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{domain}}/admin/login",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "login"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "localhost:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 09:07:56 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 09:07:56 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": {\n        \"user\": {\n            \"id\": 1,\n            \"name\": \"Admin Abo Admin\",\n            \"email\": \"admin@sugarfactory.com\",\n            \"email_verified_at\": null,\n            \"gender\": \"male\",\n            \"lang\": \"ar\",\n            \"profile_photo\": \"http://localhost/seeder/default_male_profile.jpg\",\n            \"notification_token\": null,\n            \"created_at\": \"2026-04-17T09:07:53.000000Z\",\n            \"updated_at\": \"2026-04-17T09:07:53.000000Z\",\n            \"roles\": [\n                {\n                    \"id\": 1,\n                    \"name\": \"admin\",\n                    \"guard_name\": \"web\",\n                    \"created_at\": \"2026-04-17T09:07:52.000000Z\",\n                    \"updated_at\": \"2026-04-17T09:07:52.000000Z\",\n                    \"pivot\": {\n                        \"model_type\": \"App\\\\Models\\\\User\",\n                        \"model_id\": 1,\n                        \"role_id\": 1\n                    }\n                }\n            ]\n        },\n        \"token\": \"1|KkNaeZJJ7aJ65A4g2PoZywhN0CTqHmVwuLnMfVvWe5a70b26\"\n    },\n    \"status\": 1,\n    \"message\": \"تم تسجيل الدخول بنجاح.\"\n}"
+                },
+                {
+                  "name": "lang header",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      },
+                      {
+                        "key": "Accept-Language",
+                        "value": "en",
+                        "type": "text"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "email",
+                          "value": "admin@sugarfactory.com",
+                          "type": "text"
+                        },
+                        {
+                          "key": "password",
+                          "value": "admin",
+                          "type": "text"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{domain}}/admin/login",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "login"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "localhost:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 09:08:36 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 09:08:36 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": {\n        \"user\": {\n            \"id\": 1,\n            \"name\": \"Admin Abo Admin\",\n            \"email\": \"admin@sugarfactory.com\",\n            \"email_verified_at\": null,\n            \"gender\": \"male\",\n            \"lang\": \"ar\",\n            \"profile_photo\": \"http://localhost/seeder/default_male_profile.jpg\",\n            \"notification_token\": null,\n            \"created_at\": \"2026-04-17T09:07:53.000000Z\",\n            \"updated_at\": \"2026-04-17T09:07:53.000000Z\",\n            \"roles\": [\n                {\n                    \"id\": 1,\n                    \"name\": \"admin\",\n                    \"guard_name\": \"web\",\n                    \"created_at\": \"2026-04-17T09:07:52.000000Z\",\n                    \"updated_at\": \"2026-04-17T09:07:52.000000Z\",\n                    \"pivot\": {\n                        \"model_type\": \"App\\\\Models\\\\User\",\n                        \"model_id\": 1,\n                        \"role_id\": 1\n                    }\n                }\n            ]\n        },\n        \"token\": \"2|1wxjbRvXQK0DJWjvVNADE2zyrlCaIDCZYCyQJXaQ4cd3924e\"\n    },\n    \"status\": 1,\n    \"message\": \"Logged in successfully.\"\n}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Roles & Permissons",
+          "item": [
+            {
+              "name": "roles",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "default"
+                  }
+                ],
+                "url": {
+                  "raw": "{{domain}}/admin/roles-permissions?permissions",
+                  "host": [
+                    "{{domain}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "roles-permissions"
+                  ],
+                  "query": [
+                    {
+                      "key": "permissions",
+                      "value": null
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{domain}}/admin/roles-permissions",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "roles-permissions"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 26 Aug 2025 12:19:20 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 26 Aug 2025 12:19:20 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": [\n        {\n            \"id\": 1,\n            \"name\": \"admin\",\n            \"guard_name\": \"web\",\n            \"permissions\": [\n                {\n                    \"id\": 1,\n                    \"name\": \"admin.logout\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 2,\n                    \"name\": \"admin.show\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 3,\n                    \"name\": \"admin.update\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 4,\n                    \"name\": \"admin.delete\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 5,\n                    \"name\": \"city.store\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 6,\n                    \"name\": \"city.update\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 7,\n                    \"name\": \"city.destroy\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 8,\n                    \"name\": \"city.show\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 9,\n                    \"name\": \"city.index\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 10,\n                    \"name\": \"company.store\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 11,\n                    \"name\": \"company.update\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 12,\n                    \"name\": \"company.destroy\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 13,\n                    \"name\": \"company.show\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 14,\n                    \"name\": \"company.index\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 15,\n                    \"name\": \"category.store\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 16,\n                    \"name\": \"category.update\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 17,\n                    \"name\": \"category.destroy\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 18,\n                    \"name\": \"category.show\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 19,\n                    \"name\": \"category.index\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 20,\n                    \"name\": \"product.store\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 21,\n                    \"name\": \"product.update\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 22,\n                    \"name\": \"product.destroy\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 23,\n                    \"name\": \"product.show\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 24,\n                    \"name\": \"product.index\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 25,\n                    \"name\": \"product.filters\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 26,\n                    \"name\": \"user.store\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 27,\n                    \"name\": \"user.update\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 28,\n                    \"name\": \"user.destroy\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 29,\n                    \"name\": \"user.show\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 30,\n                    \"name\": \"user.index\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 31,\n                    \"name\": \"role_permission.store\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 32,\n                    \"name\": \"role_permission.update\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 33,\n                    \"name\": \"role_permission.destroy\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 34,\n                    \"name\": \"role_permission.show\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 35,\n                    \"name\": \"role_permission.index\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 36,\n                    \"name\": \"role_permission.permissions\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 37,\n                    \"name\": \"role_permission.permissions_grouped\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 38,\n                    \"name\": \"role_permission.assign_permissions\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 39,\n                    \"name\": \"role_permission.remove_permissions\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 40,\n                    \"name\": \"role_permission.available_permissions\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 41,\n                    \"name\": \"role_permission.can_delete\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 42,\n                    \"name\": \"role_permission.statistics\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 51,\n                    \"name\": \"company.category.update\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 52,\n                    \"name\": \"company_branch.store\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 53,\n                    \"name\": \"company_branch.update\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 54,\n                    \"name\": \"company_branch.show\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 55,\n                    \"name\": \"company_branch.index\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 56,\n                    \"name\": \"company_branch.destroy\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 57,\n                    \"name\": \"size.store\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 58,\n                    \"name\": \"size.update\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 59,\n                    \"name\": \"size.show\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 60,\n                    \"name\": \"size.index\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 61,\n                    \"name\": \"size.destroy\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 62,\n                    \"name\": \"color.store\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 63,\n                    \"name\": \"color.update\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 64,\n                    \"name\": \"color.show\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 65,\n                    \"name\": \"color.index\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 66,\n                    \"name\": \"color.destroy\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 67,\n                    \"name\": \"product_sale.store\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 68,\n                    \"name\": \"product_sale.update\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 69,\n                    \"name\": \"product_sale.destroy\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 70,\n                    \"name\": \"product_sale.show\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 71,\n                    \"name\": \"product_sale.index\",\n                    \"guard_name\": \"web\"\n                }\n            ],\n            \"users_count\": 1,\n            \"created_at\": \"2025-08-26T11:58:05.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:05.000000Z\"\n        },\n        {\n            \"id\": 2,\n            \"name\": \"client\",\n            \"guard_name\": \"web\",\n            \"permissions\": [\n                {\n                    \"id\": 8,\n                    \"name\": \"city.show\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 9,\n                    \"name\": \"city.index\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 18,\n                    \"name\": \"category.show\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 19,\n                    \"name\": \"category.index\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 23,\n                    \"name\": \"product.show\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 24,\n                    \"name\": \"product.index\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 43,\n                    \"name\": \"client.logout\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 44,\n                    \"name\": \"client.delete\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 45,\n                    \"name\": \"client.update\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 46,\n                    \"name\": \"client.show\",\n                    \"guard_name\": \"web\"\n                }\n            ],\n            \"users_count\": 1,\n            \"created_at\": \"2025-08-26T11:58:05.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:05.000000Z\"\n        },\n        {\n            \"id\": 3,\n            \"name\": \"company\",\n            \"guard_name\": \"web\",\n            \"permissions\": [\n                {\n                    \"id\": 18,\n                    \"name\": \"category.show\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 19,\n                    \"name\": \"category.index\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 20,\n                    \"name\": \"product.store\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 21,\n                    \"name\": \"product.update\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 22,\n                    \"name\": \"product.destroy\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 23,\n                    \"name\": \"product.show\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 24,\n                    \"name\": \"product.index\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 47,\n                    \"name\": \"company.auth.login\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 48,\n                    \"name\": \"company.auth.logout\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 49,\n                    \"name\": \"company.auth.profile\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 50,\n                    \"name\": \"company.auth.update_profile\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 51,\n                    \"name\": \"company.category.update\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 52,\n                    \"name\": \"company_branch.store\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 53,\n                    \"name\": \"company_branch.update\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 56,\n                    \"name\": \"company_branch.destroy\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 60,\n                    \"name\": \"size.index\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 65,\n                    \"name\": \"color.index\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 67,\n                    \"name\": \"product_sale.store\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 68,\n                    \"name\": \"product_sale.update\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 69,\n                    \"name\": \"product_sale.destroy\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 70,\n                    \"name\": \"product_sale.show\",\n                    \"guard_name\": \"web\"\n                },\n                {\n                    \"id\": 71,\n                    \"name\": \"product_sale.index\",\n                    \"guard_name\": \"web\"\n                }\n            ],\n            \"users_count\": 3,\n            \"created_at\": \"2025-08-26T11:58:05.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:05.000000Z\"\n        }\n    ],\n    \"status\": 1,\n    \"message\": \"تم استرجاع الأدوار والصلاحيات بنجاح\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "permissions",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "default"
+                  }
+                ],
+                "url": {
+                  "raw": "{{domain}}/admin/roles-permissions/permissions",
+                  "host": [
+                    "{{domain}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "roles-permissions",
+                    "permissions"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{domain}}/admin/roles-permissions/permissions",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "roles-permissions",
+                        "permissions"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 26 Aug 2025 12:20:22 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 26 Aug 2025 12:20:22 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": [\n        {\n            \"id\": 1,\n            \"name\": \"admin.logout\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:05.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:05.000000Z\"\n        },\n        {\n            \"id\": 2,\n            \"name\": \"admin.show\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:05.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:05.000000Z\"\n        },\n        {\n            \"id\": 3,\n            \"name\": \"admin.update\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:05.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:05.000000Z\"\n        },\n        {\n            \"id\": 4,\n            \"name\": \"admin.delete\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:05.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:05.000000Z\"\n        },\n        {\n            \"id\": 5,\n            \"name\": \"city.store\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:05.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:05.000000Z\"\n        },\n        {\n            \"id\": 6,\n            \"name\": \"city.update\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:05.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:05.000000Z\"\n        },\n        {\n            \"id\": 7,\n            \"name\": \"city.destroy\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:05.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:05.000000Z\"\n        },\n        {\n            \"id\": 8,\n            \"name\": \"city.show\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:05.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:05.000000Z\"\n        },\n        {\n            \"id\": 9,\n            \"name\": \"city.index\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:05.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:05.000000Z\"\n        },\n        {\n            \"id\": 10,\n            \"name\": \"company.store\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:05.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:05.000000Z\"\n        },\n        {\n            \"id\": 11,\n            \"name\": \"company.update\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:05.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:05.000000Z\"\n        },\n        {\n            \"id\": 12,\n            \"name\": \"company.destroy\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 13,\n            \"name\": \"company.show\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 14,\n            \"name\": \"company.index\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 15,\n            \"name\": \"category.store\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 16,\n            \"name\": \"category.update\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 17,\n            \"name\": \"category.destroy\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 18,\n            \"name\": \"category.show\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 19,\n            \"name\": \"category.index\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 20,\n            \"name\": \"product.store\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 21,\n            \"name\": \"product.update\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 22,\n            \"name\": \"product.destroy\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 23,\n            \"name\": \"product.show\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 24,\n            \"name\": \"product.index\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 25,\n            \"name\": \"product.filters\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 26,\n            \"name\": \"user.store\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 27,\n            \"name\": \"user.update\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 28,\n            \"name\": \"user.destroy\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 29,\n            \"name\": \"user.show\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 30,\n            \"name\": \"user.index\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 31,\n            \"name\": \"role_permission.store\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 32,\n            \"name\": \"role_permission.update\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 33,\n            \"name\": \"role_permission.destroy\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 34,\n            \"name\": \"role_permission.show\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 35,\n            \"name\": \"role_permission.index\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 36,\n            \"name\": \"role_permission.permissions\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 37,\n            \"name\": \"role_permission.permissions_grouped\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 38,\n            \"name\": \"role_permission.assign_permissions\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 39,\n            \"name\": \"role_permission.remove_permissions\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 40,\n            \"name\": \"role_permission.available_permissions\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 41,\n            \"name\": \"role_permission.can_delete\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 42,\n            \"name\": \"role_permission.statistics\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 43,\n            \"name\": \"client.logout\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 44,\n            \"name\": \"client.delete\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 45,\n            \"name\": \"client.update\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 46,\n            \"name\": \"client.show\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 47,\n            \"name\": \"company.auth.login\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 48,\n            \"name\": \"company.auth.logout\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 49,\n            \"name\": \"company.auth.profile\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 50,\n            \"name\": \"company.auth.update_profile\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 51,\n            \"name\": \"company.category.update\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 52,\n            \"name\": \"company_branch.store\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 53,\n            \"name\": \"company_branch.update\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 54,\n            \"name\": \"company_branch.show\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 55,\n            \"name\": \"company_branch.index\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 56,\n            \"name\": \"company_branch.destroy\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 57,\n            \"name\": \"size.store\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 58,\n            \"name\": \"size.update\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 59,\n            \"name\": \"size.show\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 60,\n            \"name\": \"size.index\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 61,\n            \"name\": \"size.destroy\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 62,\n            \"name\": \"color.store\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 63,\n            \"name\": \"color.update\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 64,\n            \"name\": \"color.show\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 65,\n            \"name\": \"color.index\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 66,\n            \"name\": \"color.destroy\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 67,\n            \"name\": \"product_sale.store\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 68,\n            \"name\": \"product_sale.update\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 69,\n            \"name\": \"product_sale.destroy\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 70,\n            \"name\": \"product_sale.show\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        },\n        {\n            \"id\": 71,\n            \"name\": \"product_sale.index\",\n            \"guard_name\": \"web\",\n            \"created_at\": \"2025-08-26T11:58:06.000000Z\",\n            \"updated_at\": \"2025-08-26T11:58:06.000000Z\"\n        }\n    ],\n    \"status\": 1,\n    \"message\": \"تم استرجاع الصلاحيات بنجاح\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "store",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "default"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "name",
+                      "value": "employeess",
+                      "type": "text"
+                    },
+                    {
+                      "key": "permissions[]",
+                      "value": "admin.logout",
+                      "type": "text",
+                      "uuid": "e1cc7cc1-6eb5-4931-a6da-4cd56bcbe11a"
+                    },
+                    {
+                      "key": "permissions[]",
+                      "value": "admin.show",
+                      "type": "text",
+                      "uuid": "1a0a1b46-de11-402a-9e32-5a4fea404f24"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{domain}}/admin/roles-permissions",
+                  "host": [
+                    "{{domain}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "roles-permissions"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "name",
+                          "value": "employeess",
+                          "type": "text"
+                        },
+                        {
+                          "key": "permissions[]",
+                          "value": "admin.logout",
+                          "type": "text",
+                          "uuid": "e1cc7cc1-6eb5-4931-a6da-4cd56bcbe11a"
+                        },
+                        {
+                          "key": "permissions[]",
+                          "value": "admin.show",
+                          "type": "text",
+                          "uuid": "1a0a1b46-de11-402a-9e32-5a4fea404f24"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{domain}}/admin/roles-permissions",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "roles-permissions"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 26 Aug 2025 12:24:01 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 26 Aug 2025 12:24:01 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": {\n        \"guard_name\": \"web\",\n        \"name\": \"employeess\",\n        \"updated_at\": \"2025-08-26T12:24:01.000000Z\",\n        \"created_at\": \"2025-08-26T12:24:01.000000Z\",\n        \"id\": 6,\n        \"permissions\": [\n            {\n                \"id\": 1,\n                \"name\": \"admin.logout\",\n                \"guard_name\": \"web\",\n                \"created_at\": \"2025-08-26T11:58:05.000000Z\",\n                \"updated_at\": \"2025-08-26T11:58:05.000000Z\",\n                \"pivot\": {\n                    \"role_id\": 6,\n                    \"permission_id\": 1\n                }\n            },\n            {\n                \"id\": 2,\n                \"name\": \"admin.show\",\n                \"guard_name\": \"web\",\n                \"created_at\": \"2025-08-26T11:58:05.000000Z\",\n                \"updated_at\": \"2025-08-26T11:58:05.000000Z\",\n                \"pivot\": {\n                    \"role_id\": 6,\n                    \"permission_id\": 2\n                }\n            }\n        ]\n    },\n    \"status\": 1,\n    \"message\": \"تم إنشاء الدور بنجاح\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "update",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "default"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "name",
+                      "value": "employ",
+                      "type": "text"
+                    },
+                    {
+                      "key": "permissions[]",
+                      "value": "admin.logout",
+                      "type": "text"
+                    },
+                    {
+                      "key": "permissions[]",
+                      "value": "admin.update",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{domain}}/admin/roles-permissions/6",
+                  "host": [
+                    "{{domain}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "roles-permissions",
+                    "6"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "name",
+                          "value": "employ",
+                          "type": "text"
+                        },
+                        {
+                          "key": "permissions[]",
+                          "value": "admin.logout",
+                          "type": "text"
+                        },
+                        {
+                          "key": "permissions[]",
+                          "value": "admin.update",
+                          "type": "text"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{domain}}/admin/roles-permissions/6",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "roles-permissions",
+                        "6"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 26 Aug 2025 12:25:07 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 26 Aug 2025 12:25:07 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": {\n        \"id\": 6,\n        \"name\": \"employ\",\n        \"guard_name\": \"web\",\n        \"created_at\": \"2025-08-26T12:24:01.000000Z\",\n        \"updated_at\": \"2025-08-26T12:25:07.000000Z\",\n        \"permissions\": [\n            {\n                \"id\": 1,\n                \"name\": \"admin.logout\",\n                \"guard_name\": \"web\",\n                \"created_at\": \"2025-08-26T11:58:05.000000Z\",\n                \"updated_at\": \"2025-08-26T11:58:05.000000Z\",\n                \"pivot\": {\n                    \"role_id\": 6,\n                    \"permission_id\": 1\n                }\n            },\n            {\n                \"id\": 3,\n                \"name\": \"admin.update\",\n                \"guard_name\": \"web\",\n                \"created_at\": \"2025-08-26T11:58:05.000000Z\",\n                \"updated_at\": \"2025-08-26T11:58:05.000000Z\",\n                \"pivot\": {\n                    \"role_id\": 6,\n                    \"permission_id\": 3\n                }\n            }\n        ]\n    },\n    \"status\": 1,\n    \"message\": \"تم تحديث الدور بنجاح\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "default"
+                  },
+                  {
+                    "key": "Accept-Language",
+                    "value": "ar",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{domain}}/admin/roles-permissions/1",
+                  "host": [
+                    "{{domain}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "roles-permissions",
+                    "1"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "delete",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      },
+                      {
+                        "key": "Accept-Language",
+                        "value": "ar",
+                        "type": "text"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{domain}}/admin/roles-permissions/6",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "roles-permissions",
+                        "6"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 26 Aug 2025 12:30:00 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 26 Aug 2025 12:30:00 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": {\n        \"success\": true,\n        \"message\": \"Role 'employ' deleted successfully\",\n        \"deleted_role\": \"employ\"\n    },\n    \"status\": 1,\n    \"message\": \"تم حذف الدور بنجاح\"\n}"
+                },
+                {
+                  "name": "denied",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      },
+                      {
+                        "key": "Accept-Language",
+                        "value": "ar",
+                        "type": "text"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{domain}}/admin/roles-permissions/1",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "roles-permissions",
+                        "1"
+                      ]
+                    }
+                  },
+                  "status": "Internal Server Error",
+                  "code": 500,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 26 Aug 2025 12:30:59 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 26 Aug 2025 12:30:59 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": [],\n    \"status\": 0,\n    \"message\": \"Cannot delete role 'admin' because 1 user(s) are currently assigned to it.\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "can delete",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "default"
+                  },
+                  {
+                    "key": "Accept-Language",
+                    "value": "ar",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{domain}}/admin/roles-permissions/1/can-delete",
+                  "host": [
+                    "{{domain}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "roles-permissions",
+                    "1",
+                    "can-delete"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      },
+                      {
+                        "key": "Accept-Language",
+                        "value": "ar",
+                        "type": "text"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{domain}}/admin/roles-permissions/1/can-delete",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "roles-permissions",
+                        "1",
+                        "can-delete"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "127.0.0.1:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 26 Aug 2025 12:29:39 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 26 Aug 2025 12:29:39 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": {\n        \"can_delete\": false,\n        \"users_count\": 1,\n        \"message\": \"Cannot delete role 'admin' because 1 user(s) are currently assigned to it.\"\n    },\n    \"status\": 1,\n    \"message\": \"تم التحقق من إمكانية حذف الدور بنجاح\"\n}"
+                }
+              ]
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  ""
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Section",
+          "item": [
+            {
+              "name": "index",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "default"
+                  }
+                ],
+                "url": {
+                  "raw": "{{domain}}/admin/sections",
+                  "host": [
+                    "{{domain}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "sections"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{domain}}/admin/sections",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "sections"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "localhost:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 10:31:37 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 10:31:37 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": [\n        {\n            \"id\": 1,\n            \"en_name\": \"Raw Materials\",\n            \"ar_name\": \"مواد خام\",\n            \"created_at\": \"2026-04-17T10:28:31.000000Z\",\n            \"updated_at\": \"2026-04-17T10:28:31.000000Z\",\n            \"name\": \"مواد خام\"\n        },\n        {\n            \"id\": 2,\n            \"en_name\": \"Packaging\",\n            \"ar_name\": \"تغليف\",\n            \"created_at\": \"2026-04-17T10:28:31.000000Z\",\n            \"updated_at\": \"2026-04-17T10:28:31.000000Z\",\n            \"name\": \"تغليف\"\n        },\n        {\n            \"id\": 3,\n            \"en_name\": \"Finished Product\",\n            \"ar_name\": \"منتج نهائي\",\n            \"created_at\": \"2026-04-17T10:28:31.000000Z\",\n            \"updated_at\": \"2026-04-17T10:28:31.000000Z\",\n            \"name\": \"منتج نهائي\"\n        }\n    ],\n    \"status\": 1,\n    \"message\": \"تم جلب الأقسام بنجاح.\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "store",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "default"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "en_name",
+                      "value": "تيست",
+                      "type": "text",
+                      "uuid": "e4e2a9a3-4734-4634-8670-7f82444e0b58"
+                    },
+                    {
+                      "key": "ar_name",
+                      "value": "test",
+                      "type": "text",
+                      "uuid": "1df14e25-8b76-4cf2-8525-0fb2f473fd9e"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{domain}}/admin/sections",
+                  "host": [
+                    "{{domain}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "sections"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "en_name",
+                          "value": "test",
+                          "type": "text",
+                          "uuid": "e4e2a9a3-4734-4634-8670-7f82444e0b58"
+                        },
+                        {
+                          "key": "ar_name",
+                          "value": "تيست",
+                          "type": "text",
+                          "uuid": "1df14e25-8b76-4cf2-8525-0fb2f473fd9e"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{domain}}/admin/sections",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "sections"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "localhost:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 10:32:30 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 10:32:30 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": {\n        \"ar_name\": \"تيست\",\n        \"en_name\": \"test\",\n        \"updated_at\": \"2026-04-17T10:32:30.000000Z\",\n        \"created_at\": \"2026-04-17T10:32:30.000000Z\",\n        \"id\": 4,\n        \"name\": \"تيست\"\n    },\n    \"status\": 1,\n    \"message\": \"تم إنشاء القسم بنجاح.\"\n}"
+                },
+                {
+                  "name": "language",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "en_name",
+                          "value": "تيست",
+                          "type": "text",
+                          "uuid": "e4e2a9a3-4734-4634-8670-7f82444e0b58"
+                        },
+                        {
+                          "key": "ar_name",
+                          "value": "test",
+                          "type": "text",
+                          "uuid": "1df14e25-8b76-4cf2-8525-0fb2f473fd9e"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{domain}}/admin/sections",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "sections"
+                      ]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "localhost:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 10:33:11 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 10:33:11 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": {\n        \"error_messages\": {\n            \"ar_name\": [\n                \"اسم الفئة بالعربية يجب أن يحتوي على أحرف عربية فقط.\"\n            ],\n            \"en_name\": [\n                \"اسم الفئة بالإنجليزية يجب أن يحتوي على أحرف إنجليزية فقط.\"\n            ]\n        }\n    },\n    \"status\": 0,\n    \"message\": \"validation.failed\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "update",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "default"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "en_name",
+                      "value": "dirty socks",
+                      "type": "text",
+                      "uuid": "e4e2a9a3-4734-4634-8670-7f82444e0b58"
+                    },
+                    {
+                      "key": "ar_name",
+                      "value": "جرابات وسخة",
+                      "type": "text",
+                      "uuid": "1df14e25-8b76-4cf2-8525-0fb2f473fd9e"
+                    },
+                    {
+                      "key": "parent_category_id",
+                      "value": "2",
+                      "type": "text",
+                      "uuid": "fee994ef-cbbe-41c3-84f9-0b523d839fd6"
+                    },
+                    {
+                      "key": "image",
+                      "type": "file",
+                      "uuid": "942081cf-38b0-475d-a71c-f26e58582cd1",
+                      "src": "postman-cloud:///1ef4a826-8a43-42d0-90ab-8672ecd8becc"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{domain}}/admin/categories/43",
+                  "host": [
+                    "{{domain}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "categories",
+                    "43"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "success",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "en_name",
+                          "value": "updated test",
+                          "type": "text",
+                          "uuid": "e4e2a9a3-4734-4634-8670-7f82444e0b58"
+                        },
+                        {
+                          "key": "ar_name",
+                          "value": "تيست معدل",
+                          "type": "text",
+                          "uuid": "b8744021-5cad-43e4-991f-cc6ec3f9396e"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{domain}}/admin/sections/4",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "sections",
+                        "4"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "localhost:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 10:34:19 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 10:34:19 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": {\n        \"id\": 4,\n        \"en_name\": \"updated test\",\n        \"ar_name\": \"تيست معدل\",\n        \"created_at\": \"2026-04-17T10:32:30.000000Z\",\n        \"updated_at\": \"2026-04-17T10:34:19.000000Z\",\n        \"name\": \"تيست معدل\"\n    },\n    \"status\": 1,\n    \"message\": \"تم تحديث القسم بنجاح.\"\n}"
+                },
+                {
+                  "name": "no duplicates",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      }
+                    ],
+                    "body": {
+                      "mode": "formdata",
+                      "formdata": [
+                        {
+                          "key": "en_name",
+                          "value": "raw materials",
+                          "type": "text",
+                          "uuid": "e4e2a9a3-4734-4634-8670-7f82444e0b58"
+                        },
+                        {
+                          "key": "ar_name",
+                          "value": "مواد خام",
+                          "type": "text",
+                          "uuid": "b8744021-5cad-43e4-991f-cc6ec3f9396e"
+                        }
+                      ]
+                    },
+                    "url": {
+                      "raw": "{{domain}}/admin/sections/4",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "sections",
+                        "4"
+                      ]
+                    }
+                  },
+                  "status": "Unprocessable Content",
+                  "code": 422,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "localhost:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 10:34:49 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 10:34:49 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": {\n        \"error_messages\": {\n            \"ar_name\": [\n                \"هذا الاسم العربي موجود بالفعل في هذا المستوى.\"\n            ],\n            \"en_name\": [\n                \"هذا الاسم الإنجليزي موجود بالفعل في هذا المستوى.\"\n            ]\n        }\n    },\n    \"status\": 0,\n    \"message\": \"validation.failed\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "show",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "default"
+                  }
+                ],
+                "url": {
+                  "raw": "{{domain}}/admin/sections/1",
+                  "host": [
+                    "{{domain}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "sections",
+                    "1"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "success",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{domain}}/admin/sections/1",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "sections",
+                        "1"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "localhost:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 10:35:18 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 10:35:18 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": {\n        \"id\": 1,\n        \"en_name\": \"Raw Materials\",\n        \"ar_name\": \"مواد خام\",\n        \"created_at\": \"2026-04-17T10:28:31.000000Z\",\n        \"updated_at\": \"2026-04-17T10:28:31.000000Z\",\n        \"name\": \"مواد خام\"\n    },\n    \"status\": 1,\n    \"message\": \"تم العثور على القسم بنجاح.\"\n}"
+                },
+                {
+                  "name": "not found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{domain}}/admin/sections/10",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "sections",
+                        "10"
+                      ]
+                    }
+                  },
+                  "status": "Internal Server Error",
+                  "code": 500,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "localhost:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 10:36:10 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 10:36:10 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": [],\n    \"status\": 0,\n    \"message\": \"No query results for model [App\\\\Models\\\\Section] 10\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "default"
+                  }
+                ],
+                "url": {
+                  "raw": "{{domain}}/admin/sections/4",
+                  "host": [
+                    "{{domain}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "sections",
+                    "4"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "success",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{domain}}/admin/sections/4",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "sections",
+                        "4"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "localhost:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 10:35:42 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 10:35:42 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": true,\n    \"status\": 1,\n    \"message\": \"تم حذف القسم بنجاح.\"\n}"
+                },
+                {
+                  "name": "not found",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json",
+                        "type": "default"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{domain}}/admin/sections/4",
+                      "host": [
+                        "{{domain}}"
+                      ],
+                      "path": [
+                        "admin",
+                        "sections",
+                        "4"
+                      ]
+                    }
+                  },
+                  "status": "Internal Server Error",
+                  "code": 500,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "Host",
+                      "value": "localhost:8000"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 10:35:57 GMT"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Fri, 17 Apr 2026 10:35:57 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "close"
+                    },
+                    {
+                      "key": "X-Powered-By",
+                      "value": "PHP/8.2.9"
+                    },
+                    {
+                      "key": "Cache-Control",
+                      "value": "no-cache, private"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"data\": [],\n    \"status\": 0,\n    \"message\": \"No query results for model [App\\\\Models\\\\Section] 4\"\n}"
+                }
+              ]
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  ""
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "packages": {},
+                "exec": [
+                  ""
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{admin_token}}",
+            "type": "string"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
