@@ -39,4 +39,5 @@ class User extends Authenticatable  implements HasMedia
     {
         $this->attributes['name'] = ucwords(strtolower($value));
     }
+   
 }

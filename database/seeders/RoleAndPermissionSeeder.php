@@ -28,7 +28,8 @@ class RoleAndPermissionSeeder extends Seeder
         // Define permissions
         $permissions = [
             'admin.logout',
-            'admin.show', 'admin.update', 'admin.delete',// Auth
+            'admin.show', 'admin.update', 'admin.delete','item.store',
+             'item.update','item.destroy','item.index','item.show',
             'role_permission.store', 'role_permission.update', 'role_permission.destroy', 'role_permission.show', 'role_permission.index',
             'role_permission.permissions', 'role_permission.permissions_grouped', 'role_permission.assign_permissions', 'role_permission.remove_permissions',
             'role_permission.available_permissions', 'role_permission.can_delete', 'role_permission.statistics',
@@ -57,7 +58,11 @@ class RoleAndPermissionSeeder extends Seeder
         ]);
 
         $warehouseRole->syncPermissions([
-
+    'item.store',
+    'item.update',
+    'item.destroy',
+    'item.index',
+    'item.show',
         ]);
 
         $testerRole->syncPermissions([

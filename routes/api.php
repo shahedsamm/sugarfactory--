@@ -3,10 +3,13 @@
 use App\Http\Controllers\Admin\RolePermissionController;
 use App\Http\Controllers\Admin\SectionController;
 use App\Http\Middleware\SetLocaleMiddleware;
+use App\Http\Controllers\Warehouse\ShipmentController;
+use App\Http\Controllers\Warehouse\ItemController;
+use App\Http\Controllers\Warehouse\ItemHistoryController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 
-Route::prefix('admin')
+Route::prefix('login')
     ->controller(AdminAuthController::class)
     ->middleware(SetLocaleMiddleware::class)
     ->group(function (){
@@ -23,6 +26,7 @@ Route::prefix('admin')
                     ->middleware('can:admin.logout');
 
             });
+         
 
         Route::controller(RolePermissionController::class)
             ->prefix('roles-permissions')
@@ -91,5 +95,75 @@ Route::prefix('admin')
                     ->name('section.index')
                     ->middleware('can:section.index');
             });
+            //
+          
 
     });
+
+  Route::prefix('warehouse')
+    ->middleware(['auth:sanctum', SetLocaleMiddleware::class])
+    ->group(function () {
+
+        Route::controller(ItemController::class)
+            ->prefix('items')
+            ->group(function () {
+
+                Route::post('/', 'store')
+                    ->name('item.store')
+                   ->middleware('permission:item.store');
+
+                Route::get('/', 'index')
+                    ->name('item.index')
+                    ->middleware('can:item.index');
+
+                Route::get('/{item}', 'show')
+                    ->name('item.show')
+                    ->middleware('can:item.show');
+
+                Route::post('/{item}', 'update')
+                    ->name('item.update')
+                    ->middleware('can:item.update');
+
+                Route::delete('/{item}', 'destroy')
+                    ->name('item.destroy')
+                    ->middleware('can:item.destroy');
+                    
+                     Route::get('/{item}/history', [ItemHistoryController::class, 'show'])
+                    ->name('item.history')
+                    ->middleware('can:item.show');
+
+                    
+            });
+
+            
+          
+    });
+
+    Route::prefix('warehouse')
+    ->middleware(['auth:sanctum', SetLocaleMiddleware::class])
+    ->group(function () {
+
+       
+
+        // 🚚 Shipments (خارج items)
+        Route::controller(ShipmentController::class)
+            ->prefix('shipments')
+            ->group(function () {
+
+                Route::post('/', 'store')
+                    ->name('shipment.store')
+                    ->middleware('permission:item.store');
+
+                Route::get('/', 'index')
+                    ->name('shipment.index')
+                    ->middleware('permission:item.index');
+
+                Route::get('/{shipment}', 'show')
+                    ->name('shipment.show')
+                    ->middleware('permission:item.show');
+
+            });
+
+
+    });
+   

@@ -18,6 +18,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RoleAndPermissionSeeder::class,
             SectionSeeder::class,
+             UnitSeeder::class,
+             ItemSeeder::class,
         ]);
     }
 }
