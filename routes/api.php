@@ -5,7 +5,7 @@ use App\Http\Controllers\Admin\SectionController;
 use App\Http\Middleware\SetLocaleMiddleware;
 use App\Http\Controllers\Warehouse\ShipmentController;
 use App\Http\Controllers\Warehouse\ItemController;
-use App\Http\Controllers\Warehouse\ItemHistoryController;
+use App\Http\Controllers\Warehouse\StockController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 
@@ -128,9 +128,7 @@ Route::prefix('admin')
                     ->name('item.destroy')
                     ->middleware('can:item.destroy');
                     
-                     Route::get('/{item}/history', [ItemHistoryController::class, 'show'])
-                    ->name('item.history')
-                    ->middleware('can:item.show');
+                   
 
                     
             });
@@ -142,10 +140,7 @@ Route::prefix('admin')
     Route::prefix('warehouse')
     ->middleware(['auth:sanctum', SetLocaleMiddleware::class])
     ->group(function () {
-
-       
-
-        // 🚚 Shipments (خارج items)
+        // 🚚 Shipments 
         Route::controller(ShipmentController::class)
             ->prefix('shipments')
             ->group(function () {
@@ -166,4 +161,14 @@ Route::prefix('admin')
 
 
     });
-   
+   Route::prefix('warehouse/stock')
+   ->middleware(['auth:sanctum', SetLocaleMiddleware::class])
+   ->group(function () {
+
+    Route::get('/', [StockController::class, 'all'])
+        ->middleware('permission:item.index');
+
+    Route::get('/{item}', [StockController::class, 'show'])
+        ->middleware('permission:item.show');
+
+});

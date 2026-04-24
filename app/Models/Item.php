@@ -38,4 +38,6 @@ public function shipmentItems()
 {
     return $this->hasMany(ShipmentItem::class);
 }
+
+
 }

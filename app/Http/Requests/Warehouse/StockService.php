@@ -4,7 +4,7 @@ namespace App\Http\Requests\Warehouse;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class ItemHistoryRequest extends FormRequest
+class StockService extends FormRequest
 {
     public function authorize(): bool
     {
